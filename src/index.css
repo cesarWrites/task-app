@@ -1,17 +1,505 @@
-:root { color-scheme: light dark; font-family: system-ui, sans-serif; }
-body { margin: 0; }
-main { max-width: 640px; margin: 0 auto; padding: 1rem; }
-header { display: flex; justify-content: space-between; align-items: center; }
-form { display: flex; gap: .5rem; margin: 1rem 0; flex-wrap: wrap; }
-form input { flex: 1; min-width: 0; padding: .6rem; font-size: 1rem; }
-button { padding: .6rem .9rem; font-size: 1rem; cursor: pointer; }
-ul { list-style: none; padding: 0; }
-li { display: flex; align-items: center; gap: .5rem; padding: .6rem 0; border-bottom: 1px solid #8884; flex-wrap: wrap; }
-li > :first-child { flex: 1; }
-.items li span { flex: 1; word-break: break-word; }
-.done span { text-decoration: line-through; opacity: .55; }
-.badge { background: #4f46e5; color: #fff; border-radius: 999px; padding: .1rem .6rem; font-size: .8rem; }
-.error { color: #c0392b; }
-.auth { max-width: 360px; }
-.auth label { display: block; margin-bottom: .8rem; }
-.auth input { display: block; width: 100%; padding: .6rem; box-sizing: border-box; }
+/* ==========================================================
+   To-Do App: custom theme
+   Replace src/index.css with this file.
+   Light + dark mode follow the user's system setting.
+   ========================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  --bg: #f4f5fb;
+  --bg-accent-1: #e0e7ff;
+  --bg-accent-2: #fce7f3;
+  --surface: #ffffff;
+  --surface-hover: #fafaff;
+  --text: #1e1b3a;
+  --text-muted: #6b6a8a;
+  --border: #e4e4f0;
+
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+  --primary-soft: #eef0ff;
+  --danger: #ef4444;
+  --danger-soft: #fee2e2;
+  --success: #10b981;
+
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow-sm: 0 1px 2px rgba(30, 27, 58, 0.06);
+  --shadow-md: 0 6px 20px rgba(30, 27, 58, 0.08);
+  --shadow-lg: 0 14px 40px rgba(99, 102, 241, 0.18);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f0e1a;
+    --bg-accent-1: #1e1b4b;
+    --bg-accent-2: #3b0a2e;
+    --surface: #1a1930;
+    --surface-hover: #211f3b;
+    --text: #ecebff;
+    --text-muted: #9d9bc0;
+    --border: #2d2b4d;
+
+    --primary: #818cf8;
+    --primary-hover: #a5b4fc;
+    --primary-soft: #26244a;
+    --danger: #f87171;
+    --danger-soft: #3b1a1f;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 14px 40px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background:
+    radial-gradient(900px 500px at 0% 0%, var(--bg-accent-1), transparent 60%),
+    radial-gradient(800px 500px at 100% 0%, var(--bg-accent-2), transparent 55%),
+    var(--bg);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+main {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 4rem;
+  animation: page-in 0.5s var(--ease) both;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 5vw, 2.1rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+p {
+  color: var(--text-muted);
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.15s;
+}
+a:hover {
+  color: var(--primary-hover);
+}
+
+/* ---------- Header ---------- */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0 1rem;
+}
+
+/* ---------- Forms & inputs ---------- */
+form {
+  display: flex;
+  gap: 0.6rem;
+  margin: 1rem 0 1.25rem;
+  flex-wrap: wrap;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input:not([type]),
+form input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.8rem 1rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s var(--ease);
+}
+
+input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 22%, transparent);
+}
+
+/* ---------- Buttons ---------- */
+button {
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.7rem 1.1rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: transform 0.15s var(--ease), background 0.15s, border-color 0.15s,
+    color 0.15s, box-shadow 0.15s;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-1px);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible,
+input[type="checkbox"]:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--primary) 55%, transparent);
+  outline-offset: 2px;
+}
+
+/* Primary buttons: the submit button inside any form */
+form button {
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary), #8b5cf6);
+  border-color: transparent;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--primary) 40%, transparent);
+}
+form button:hover:not(:disabled) {
+  color: #fff;
+  border-color: transparent;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--primary) 45%, transparent);
+}
+
+/* Header buttons (Log out) stay subtle */
+header button {
+  padding: 0.5rem 0.9rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Row action buttons (Rename / Edit / Delete) */
+li button {
+  padding: 0.4rem 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  background: transparent;
+}
+
+/* The last button in a row is Delete, so give it a danger hover */
+li button:last-of-type:hover:not(:disabled) {
+  color: var(--danger);
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+/* ---------- Lists (cards) ---------- */
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  padding: 0.85rem 1rem;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  animation: item-in 0.4s var(--ease) both;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s, border-color 0.25s,
+    background 0.25s;
+}
+
+li:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+  background: var(--surface-hover);
+}
+
+/* Stagger the entrance of the first few rows */
+li:nth-child(2) { animation-delay: 0.04s; }
+li:nth-child(3) { animation-delay: 0.08s; }
+li:nth-child(4) { animation-delay: 0.12s; }
+li:nth-child(5) { animation-delay: 0.16s; }
+li:nth-child(n + 6) { animation-delay: 0.2s; }
+
+/* Lists page: list name takes the free space */
+.lists li > a {
+  flex: 1;
+  min-width: 120px;
+  font-size: 1.05rem;
+  color: var(--text);
+  padding: 0.25rem 0;
+}
+.lists li > a:hover {
+  color: var(--primary);
+}
+
+/* ---------- Open-count badge ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-radius: 999px;
+}
+
+h1 .badge {
+  font-size: 0.8rem;
+}
+
+/* ---------- Items ---------- */
+.items li {
+  padding: 0.7rem 1rem;
+}
+
+.items li span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  position: relative;
+  transition: color 0.3s, opacity 0.3s;
+}
+
+/* Done state */
+.items li.done {
+  background: transparent;
+  box-shadow: none;
+  border-style: dashed;
+}
+.items li.done span {
+  color: var(--text-muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--primary);
+  opacity: 0.7;
+}
+
+/* Custom animated checkbox */
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  padding: 0;
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  box-shadow: none;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s var(--ease);
+}
+
+input[type="checkbox"]::after {
+  content: "";
+  width: 0.35rem;
+  height: 0.7rem;
+  margin-top: -0.12rem;
+  border: solid #fff;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.2s var(--ease);
+}
+
+input[type="checkbox"]:hover {
+  border-color: var(--primary);
+  transform: scale(1.1);
+}
+
+input[type="checkbox"]:checked {
+  background: var(--success);
+  border-color: var(--success);
+}
+input[type="checkbox"]:checked::after {
+  transform: rotate(45deg) scale(1);
+}
+
+/* ---------- Messages ---------- */
+.error {
+  margin: 0.5rem 0;
+  padding: 0.7rem 1rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--danger);
+  background: var(--danger-soft);
+  border: 1px solid color-mix(in srgb, var(--danger) 40%, transparent);
+  border-radius: var(--radius-sm);
+  animation: shake 0.4s var(--ease);
+}
+
+/* Empty / loading text */
+main > p {
+  text-align: center;
+  padding: 2rem 1rem;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+/* "Back" link on the items page */
+main > a:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+  transition: transform 0.2s var(--ease), color 0.15s;
+}
+main > a:first-child:hover {
+  transform: translateX(-3px);
+}
+
+/* ---------- Auth pages ---------- */
+.auth {
+  max-width: 400px;
+  margin: 8vh auto 0;
+  padding: 2rem 1.75rem;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-lg);
+}
+
+.auth h1 {
+  justify-content: center;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, var(--primary), #ec4899);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.auth form {
+  flex-direction: column;
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+
+.auth label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.auth input {
+  width: 100%;
+  font-weight: 400;
+}
+
+.auth form button {
+  width: 100%;
+  padding: 0.85rem;
+  font-size: 1rem;
+}
+
+.auth > p {
+  text-align: center;
+  padding: 0;
+  border: none;
+  margin: 0;
+}
+
+/* ---------- Animations ---------- */
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes item-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-6px); }
+  40%      { transform: translateX(6px); }
+  60%      { transform: translateX(-4px); }
+  80%      { transform: translateX(4px); }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 520px) {
+  main { padding: 1rem 0.75rem 3rem; }
+
+  /* Let the list name take its own row, with actions below it */
+  .lists li > a { flex-basis: 100%; }
+  .lists li .badge { margin-right: auto; }
+
+  /* Items: checkbox + text on top, actions on the next row, aligned right */
+  .items li span { flex-basis: calc(100% - 2.5rem); }
+  .items li button:nth-of-type(1) { margin-left: auto; }
+
+  .auth { margin-top: 4vh; padding: 1.5rem 1.25rem; }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
