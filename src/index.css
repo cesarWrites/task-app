@@ -1,0 +1,17 @@
+:root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+body { margin: 0; }
+main { max-width: 640px; margin: 0 auto; padding: 1rem; }
+header { display: flex; justify-content: space-between; align-items: center; }
+form { display: flex; gap: .5rem; margin: 1rem 0; flex-wrap: wrap; }
+form input { flex: 1; min-width: 0; padding: .6rem; font-size: 1rem; }
+button { padding: .6rem .9rem; font-size: 1rem; cursor: pointer; }
+ul { list-style: none; padding: 0; }
+li { display: flex; align-items: center; gap: .5rem; padding: .6rem 0; border-bottom: 1px solid #8884; flex-wrap: wrap; }
+li > :first-child { flex: 1; }
+.items li span { flex: 1; word-break: break-word; }
+.done span { text-decoration: line-through; opacity: .55; }
+.badge { background: #4f46e5; color: #fff; border-radius: 999px; padding: .1rem .6rem; font-size: .8rem; }
+.error { color: #c0392b; }
+.auth { max-width: 360px; }
+.auth label { display: block; margin-bottom: .8rem; }
+.auth input { display: block; width: 100%; padding: .6rem; box-sizing: border-box; }
