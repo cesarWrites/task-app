@@ -2,6 +2,21 @@
 Live URL: https://task-app-red-ten.vercel.app
 
 ## What was built
+A full-stack To-Do List web application with user authentication and individual task management.
+
+Users can:
+
+Create an account and log in securely.
+
+Create, rename and manage task lists.
+
+Add, edit and delete tasks within lists.
+
+Mark tasks as completed or reopen them.
+
+View the number of outstanding tasks in each list.
+
+Each user's lists and tasks are stored in a hosted database. Row-Level Security (RLS) ensures users can only access their own data.
 ## Features
 <ul>
 <li>auth</li>
