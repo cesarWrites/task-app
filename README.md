@@ -1,7 +1,5 @@
 # To-Do App
 Live URL: https://task-app-red-ten.vercel.app
-<p>Test account: </p>
-<p> Email: cesarwrites24@gmail.com</p>  <p>Password: secret8 </p>
 
 ## What was built
 ## Features
