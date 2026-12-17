@@ -18,8 +18,10 @@ A short walkthrough demonstrating the application's main functionality.
 Video: https://drive.google.com/drive/folders/17q44v7aS5bYuR2WedF0JVu_1lTUp0c9G?usp=sharing
 
 ## What was built
+A responsive to-do list web app where users sign up and log in securely, then create, rename and delete their own lists and manage items with due dates, overdue highlighting, drag-and-drop reordering, All/Open/Done filters and a "Clear completed" button. It was built with React and Vite on a Supabase backend (authentication, Postgres and row-level security that keeps each user's data private), styled with a custom light and dark theme, and deployed on Vercel over HTTPS.
+
 ## Users can 
-Create an account and log in securely.
+Create an account and log in securely.erfb 
 
 Create, rename and manage task lists.
 
